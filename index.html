@@ -1,0 +1,120 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>سيريانا سوفت - نظام التسجيل والبحث</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--muted:#9aa4b2;--glass:rgba(255,255,255,0.05)}
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071122 0%,#0f1b2b 60%);color:#e6eef6;direction:rtl}
+    .container{max-width:400px;margin:60px auto;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .logo{width:90px;height:90px;margin:0 auto 12px auto;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07212b,var(--accent));font-weight:700;color:#00110b;font-size:26px}
+    h1{text-align:center;margin:0 0 8px 0;font-size:22px}
+    p{text-align:center;margin:0 0 24px 0;color:var(--muted)}
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:14px;color:var(--muted)}
+    input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:var(--glass);color:#fff;font-size:15px;text-align:right}
+    .btn{padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#34d399);border:none;color:#022;cursor:pointer;font-weight:700;text-align:center}
+    .note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+    footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
+    .search-section,.result-section{max-width:600px;margin:60px auto;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .search-input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:var(--glass);color:#fff;font-size:15px;text-align:right}
+    .field{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);padding:6px 0}
+    .label{color:var(--muted)}
+    .value{font-weight:600}
+    .hidden{display:none}
+  </style>
+</head>
+<body>  <div id="loginPage" class="container">
+    <div class="logo">SS</div>
+    <h1>شركة سيريانا سوفت</h1>
+    <p>تسجيل دخول النظام</p>
+    <form id="loginForm">
+      <label for="user">اسم المستخدم</label>
+      <input id="user" type="text" placeholder="أدخل اسم المستخدم">
+      <label for="pass">كلمة المرور</label>
+      <input id="pass" type="password" placeholder="أدخل كلمة المرور">
+      <button type="button" id="loginBtn" class="btn">تسجيل الدخول</button>
+      <div id="loginMsg" class="note"></div>
+    </form>
+  </div>  <div id="dashboard" class="hidden">
+    <div class="search-section">
+      <h2 style="text-align:center;margin-bottom:20px">لوحة المتدرب</h2>
+      <label for="searchCode">ادخل الكود للبحث</label>
+      <input id="searchCode" class="search-input" placeholder="مثال:@">
+      <button id="searchBtn" class="btn" style="width:100%;margin-top:10px">بحث</button>
+      <div id="searchMsg" class="note"></div>
+    </div><div id="resultCard" class="result-section hidden">
+  <h3 style="margin-top:0;text-align:center">معلومات المتدرب</h3>
+  <div class="field"><div class="label">الاسم</div><div class="value">محمود</div></div>
+  <div class="field"><div class="label">النسبة</div><div class="value">عبد القادر</div></div>
+  <div class="field"><div class="label">العمر</div><div class="value">21</div></div>
+  <div class="field"><div class="label">مكان الميلاد</div><div class="value">حلب</div></div>
+  <div class="field"><div class="label">الإقامة</div><div class="value">تركيا</div></div>
+  <h4 style="margin:14px 0 8px 0">معلومات التدريب</h4>
+  <div class="field"><div class="label">التدريب</div><div class="value">برمجة الويب</div></div>
+  <div class="field"><div class="label">اللغات</div><div class="value">HTML, CSS</div></div>
+  <div class="field"><div class="label">مدة التدريب</div><div class="value">شهر كامل</div></div>
+  <div class="field"><div class="label">رسوم التدريب</div><div class="value">150$</div></div>
+  <div class="field"><div class="label">مبلغ التثبيت</div><div class="value">20$</div></div>
+  <div class="field"><div class="label">المتبقي</div><div class="value">130$</div></div>
+  <div class="field"><div class="label">طريقة الدفعات</div><div class="value">قسطين</div></div>
+  <div class="field"><div class="label">الدفعة الأولى</div><div class="value">10/1</div></div>
+  <div class="field"><div class="label">الدفعة الثانية</div><div class="value">20/1</div></div>
+  <button id="logoutBtn" class="btn" style="width:100%;margin-top:18px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--muted)">تسجيل خروج</button>
+</div>
+
+  </div>  <script>
+    const correctUser = '0';
+    const correctPass = 'a0000$$$$';
+    const expectedCode = 'M123@m123';
+
+    const loginPage = document.getElementById('loginPage');
+    const dashboard = document.getElementById('dashboard');
+    const loginBtn = document.getElementById('loginBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    loginBtn.addEventListener('click', ()=>{
+      const user = document.getElementById('user').value.trim();
+      const pass = document.getElementById('pass').value;
+      const msg = document.getElementById('loginMsg');
+      if(user === correctUser && pass === correctPass){
+        loginPage.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        msg.textContent='';
+      } else {
+        msg.textContent='اسم المستخدم أو كلمة المرور غير صحيحة';
+        msg.style.color='#fb7185';
+      }
+    });
+
+    searchBtn.addEventListener('click', ()=>{
+      const code = document.getElementById('searchCode').value.trim();
+      const msg = document.getElementById('searchMsg');
+      const result = document.getElementById('resultCard');
+      if(code === expectedCode){
+        result.classList.remove('hidden');
+        msg.textContent='تم العثور على المتدرب';
+        msg.style.color='#10b981';
+      } else {
+        result.classList.add('hidden');
+        msg.textContent='لم يتم العثور على نتيجة للكود';
+        msg.style.color='#fb7185';
+      }
+    });
+
+    logoutBtn.addEventListener('click', ()=>{
+      dashboard.classList.add('hidden');
+      loginPage.classList.remove('hidden');
+      document.getElementById('user').value='';
+      document.getElementById('pass').value='';
+      document.getElementById('searchCode').value='';
+      document.getElementById('searchMsg').textContent='';
+      document.getElementById('resultCard').classList.add('hidden');
+    });
+  </script></body>
+</html>
